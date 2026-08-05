@@ -170,6 +170,7 @@ h1,h2,h3,h4{font-family:'Baloo 2',sans-serif;font-weight:700;line-height:1.15;co
 .landing .heroTop{padding:22px 20px 12px;text-align:center}
 .landing .hero{position:relative;height:210px;background:linear-gradient(160deg,#DCEBFB 0%,#F3F8FD 55%,#fff 100%)}
 .snow-hero{width:100%;height:100%;position:relative;overflow:hidden}
+.snow-hero img{width:100%;height:100%;object-fit:cover;display:block}
 .snow-hero svg{position:absolute;inset:0;width:100%;height:100%}
 .landing .logo-big{font-size:34px}
 .landing .tagline{font-size:13px;font-weight:700;color:var(--ink2);margin-top:6px}
@@ -805,11 +806,11 @@ function snowHeroSvg(){
 
 /* ---------- Catégories ---------- */
 const TOPCATS=[
-  {id:"ski",label:"Ski & Glisse",icon:"ski",color:"blue",desc:"Ski, snowboard et toutes les glisses proposées par les voyageurs et par votre établissement."},
-  {id:"nature",label:"Nature & Aventure",icon:"mountain",color:"green",desc:"Randonnées, raquettes et sorties pour profiter du grand air en montagne."},
-  {id:"apresski",label:"Après-ski & Convivialité",icon:"mug",color:"amber",desc:"Raclette, vin chaud, soirées : partagez des moments chaleureux après les pistes."},
-  {id:"bienetre",label:"Bien-être & Détente",icon:"spa",color:"pink",desc:"Spa, sauna, yoga : ressourcez-vous après une journée sur les pistes."},
-  {id:"familles",label:"Familles & Enfants",icon:"users",color:"purple",desc:"Des activités pensées pour profiter en famille, petits et grands."}
+  {id:"ski",label:"Ski & Glisse",icon:"ski",color:"blue",cover:"assets/cat/cover-ski.jpg",desc:"Ski, snowboard et toutes les glisses proposées par les voyageurs et par votre établissement."},
+  {id:"nature",label:"Nature & Aventure",icon:"mountain",color:"green",cover:"assets/cat/cover-nature.jpg",desc:"Randonnées, raquettes et sorties pour profiter du grand air en montagne."},
+  {id:"apresski",label:"Après-ski & Convivialité",icon:"mug",color:"amber",cover:"assets/cat/cover-apresski.jpg",desc:"Raclette, vin chaud, soirées : partagez des moments chaleureux après les pistes."},
+  {id:"bienetre",label:"Bien-être & Détente",icon:"spa",color:"pink",cover:"assets/cat/cover-bienetre.jpg",desc:"Spa, sauna, yoga : ressourcez-vous après une journée sur les pistes."},
+  {id:"familles",label:"Familles & Enfants",icon:"users",color:"purple",cover:"assets/cat/cover-familles.jpg",desc:"Des activités pensées pour profiter en famille, petits et grands."}
 ];
 const SUBCATS={
   ski:[{id:"alpin",label:"Ski alpin",icon:"ski"},{id:"snowboard",label:"Snowboard",icon:"ski"},{id:"skifond",label:"Ski de fond",icon:"route"},{id:"horspiste",label:"Hors-piste",icon:"mountain"},{id:"luge",label:"Luge",icon:"route"},{id:"patinoire",label:"Patinoire",icon:"star"},{id:"cours",label:"Cours débutants",icon:"users"},{id:"autreS",label:"Autre",icon:"dots"}],
@@ -1201,7 +1202,7 @@ function vLanding(){
       <div class="tagline">Même envie. Même moment. Même endroit.</div>
       <div class="subtag">Des voyageurs créent des souvenirs ensemble, à la montagne.</div>
     </div>
-    <div class="hero"><div class="snow-hero">${snowHeroSvg()}</div></div>
+    <div class="hero"><div class="snow-hero"><img src="assets/cat/cover-apresski.jpg" alt=""></div></div>
     <div class="body">
       <button class="explainer-card" onclick="go('explainer')" style="width:100%">
         <span class="play" style="color:var(--ink2)">${svg("play")}</span>
@@ -1234,7 +1235,7 @@ function vExplainer(){
   return `<div class="screen">
     <header class="topbar"><button class="iconbtn" onclick="go('landing')">${svg("back")}</button><span class="brand" style="font-size:16px">Côtéa Ski en 30 secondes</span><span style="width:38px"></span></header>
     <div class="expl-hero">
-      <div class="snow-hero">${snowHeroSvg()}</div>
+      <div class="snow-hero"><img src="assets/cat/cover-apresski.jpg" alt=""></div>
       <div><h2 style="font-size:19px">Bienvenue dans<br>votre communauté</h2><p class="small muted" style="margin-top:6px;line-height:1.5">Côtéa Ski met en relation les voyageurs d'un même établissement qui partagent les mêmes envies.</p></div>
     </div>
     ${steps.map((s,i)=>`<div class="step-row"><span class="icon-circle" style="background:var(--blue-bg)">${svg(s.icon)}</span><div><h4>${i+1}. ${s.t}</h4><p>${s.p}</p></div></div>`).join("")}
@@ -1327,7 +1328,7 @@ function vHome(){
   const upcoming=[...S.activities].filter(a=>a.status==="ouverte").sort((x,y)=>(x.date+x.time).localeCompare(y.date+y.time)).slice(0,4);
   return vTopbar()+`<div class="home">
     <div class="home-hero">
-      <div class="snow-hero"></div>
+      <div class="snow-hero"><img src="assets/cat/cover-ski.jpg" alt=""></div>
       <div class="txt">
         <h2>Qu'avez-vous envie<br>de vivre aujourd'hui ?</h2>
         <p>Rejoignez des activités et créez des souvenirs ensemble.</p>
@@ -1490,7 +1491,7 @@ function vDetail(){
   const canceled=a.status==="annulée";
   return `<div class="screen"><div class="detail">
     <div class="dethero">
-      ${a.photo?`<img src="${a.photo}" alt="">`:`<div class="snow-hero"></div>`}
+      ${a.photo?`<img src="${a.photo}" alt="">`:`<div class="snow-hero"><img src="${(TOPCATS.find(t=>t.id===a.topcat)||{}).cover||'assets/cat/cover-ski.jpg'}" alt=""></div>`}
       <div class="grad"></div>
       <div class="top-row">
         <button class="circ" onclick="go('category','home')">${svg("back")}</button>
@@ -1608,7 +1609,7 @@ function vConfirm(){
   const a=findA(S.currentId);if(!a)return vHome();
   const idx=a.parts.indexOf(S.user.name)+1;
   return `<div class="screen"><div class="confirm">
-    <div class="hero"><div class="snow-hero"></div><button class="back" onclick="go('category','home')">${svg("back")}</button></div>
+    <div class="hero"><div class="snow-hero"><img src="${a.photo||(TOPCATS.find(t=>t.id===a.topcat)||{}).cover||'assets/cat/cover-ski.jpg'}" alt=""></div><button class="back" onclick="go('category','home')">${svg("back")}</button></div>
     <div class="checkbadge">${svg("check")}</div>
     <div class="body">
       <h2>Vous participez !</h2>
@@ -1743,14 +1744,43 @@ function vCreateCta(){
     <button class="btn btn-coral" onclick="${isEditing()?"saveEdit()":"publishA()"}">${isEditing()?"Enregistrer les modifications":"Publier mon activité"}</button>
     <button class="btn btn-outline" onclick="draft.step=1;render()">${svg("route")} Continuer à modifier</button></div>`;
 }
-// Photothèque : pas encore d'illustrations générées pour Côtéa Ski (à faire une
-// fois le style validé). En attendant, chaque activité affiche un aplat de
-// couleur selon sa catégorie — géré nativement par cardA()/vDetail() quand
-// a.photo est vide. La structure est prête à être peuplée sans changer le code.
-const SUBCAT_PHOTOS={};
+// Photothèque : une illustration dédiée pour chaque sous-catégorie (26/26),
+// dans un style unique — affiche de voyage stylisée, aplats de couleur,
+// lumière alpine, silhouettes lointaines sans visage. Les 5 catégories "Autre"
+// retombent sur le visuel générique de leur catégorie (TOPCATS.cover).
+const SUBCAT_PHOTOS={
+  alpin:"assets/cat/alpin.jpg", snowboard:"assets/cat/snowboard.jpg", skifond:"assets/cat/skifond.jpg",
+  horspiste:"assets/cat/horspiste.jpg", luge:"assets/cat/luge.jpg", patinoire:"assets/cat/patinoire.jpg",
+  cours:"assets/cat/cours.jpg",
+  raquettes:"assets/cat/raquettes.jpg", traineau:"assets/cat/traineau.jpg", nocturne:"assets/cat/nocturne.jpg",
+  motoneige:"assets/cat/motoneige.jpg", marche:"assets/cat/marche.jpg",
+  raclette:"assets/cat/raclette.jpg", fondue:"assets/cat/fondue.jpg", vinchaud:"assets/cat/vinchaud.jpg",
+  soiree:"assets/cat/soiree.jpg", karaoke:"assets/cat/karaoke.jpg",
+  spa:"assets/cat/spa.jpg", yoga:"assets/cat/yoga.jpg", massage:"assets/cat/massage.jpg", soins:"assets/cat/soins.jpg",
+  lugefamille:"assets/cat/lugefamille.jpg", bonhomme:"assets/cat/bonhomme.jpg", clubenfants:"assets/cat/clubenfants.jpg",
+  chasse:"assets/cat/chasse.jpg", veillee:"assets/cat/veillee.jpg"
+};
+// Rattrapage par le titre pour les activités classées en « Autre » : devine le
+// sujet réel à partir du nom plutôt que d'afficher le visuel générique.
+const TITLE_PHOTO_HINTS=[
+  [/snowboard/i,"snowboard"],[/fond\b/i,"skifond"],[/hors.?piste/i,"horspiste"],
+  [/luge (en famille|famille)/i,"lugefamille"],[/luge/i,"luge"],[/patinoire|patin/i,"patinoire"],
+  [/cours|débutant|initiation/i,"cours"],[/ski alpin|piste/i,"alpin"],
+  [/raquette/i,"raquettes"],[/chien|traîneau/i,"traineau"],[/nocturne/i,"nocturne"],
+  [/motoneige/i,"motoneige"],[/marché/i,"marche"],
+  [/raclette/i,"raclette"],[/fondue/i,"fondue"],[/vin chaud/i,"vinchaud"],
+  [/karaok/i,"karaoke"],[/soirée|apéro/i,"soiree"],
+  [/spa|sauna/i,"spa"],[/yoga/i,"yoga"],[/massage/i,"massage"],[/hammam|soins/i,"soins"],
+  [/bonhomme de neige/i,"bonhomme"],[/club enfants|enfants/i,"clubenfants"],
+  [/trésor|chasse/i,"chasse"],[/veillée|cinéma/i,"veillee"]
+];
 const GENERIC_SUBCATS=new Set(["autreS","autreN","autreA","autreB","autreF"]);
 function photoFor(topcat,subcat,title){
-  return SUBCAT_PHOTOS[subcat]||null;
+  if((!subcat||GENERIC_SUBCATS.has(subcat))&&title){
+    const hit=TITLE_PHOTO_HINTS.find(([re])=>re.test(title));
+    if(hit&&SUBCAT_PHOTOS[hit[1]])return SUBCAT_PHOTOS[hit[1]];
+  }
+  return SUBCAT_PHOTOS[subcat]||(TOPCATS.find(t=>t.id===topcat)||{}).cover||null;
 }
 
 /* ---------- Itinéraire (Google Maps, fonctionne réellement) ---------- */
